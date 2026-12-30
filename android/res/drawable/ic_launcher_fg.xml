@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle automotive ring frame -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3A4152"
+        android:strokeWidth="2.2"
+        android:pathData="M30,22h48a8,8 0 0,1 8,8v48a8,8 0 0,1 -8,8h-48a8,8 0 0,1 -8,-8v-48a8,8 0 0,1 8,-8z" />
+    <!-- Subtle electric-blue offset shadow -->
+    <path
+        android:fillColor="#0A84FF"
+        android:fillAlpha="0.45"
+        android:pathData="M34,35h40v9h-40zM34,66h40v9h-40zM63,43h11L45,67H34z" />
+    <!-- Crisp metallic white-silver bold Z emblem (3 non-crossing shapes) -->
+    <path
+        android:fillColor="#F4F6FA"
+        android:pathData="M34,34h40v9h-40z" />
+    <path
+        android:fillColor="#F4F6FA"
+        android:pathData="M63,42h11L45,66H34z" />
+    <path
+        android:fillColor="#DDE7F5"
+        android:pathData="M34,65h40v9h-40z" />
+    <!-- Electric blue accent lower bar tip -->
+    <path
+        android:fillColor="#0A84FF"
+        android:pathData="M52,65h22v9h-22z" />
+</vector>
