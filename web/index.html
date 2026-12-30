@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ignes — Android Panel Launcher</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23181b22'/%3E%3Cstop offset='1' stop-color='%2308090c'/%3E%3C/linearGradient%3E%3ClinearGradient id='zg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.55' stop-color='%23d4dae4'/%3E%3Cstop offset='1' stop-color='%230a84ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23bg)'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23333947' stroke-width='2'/%3E%3Cpath d='M18 19H46L21 45H46' fill='none' stroke='url(%23zg)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- Outer subtle simulator deck (hidden automatically in Android Panel mode) -->
+    <div class="stage-meta">
+      <div class="brand-chip">
+        <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+          <defs>
+            <linearGradient id="chipZ" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="0.55" stop-color="#cfd6e2"/>
+              <stop offset="1" class="brand-chip-stop" stop-color="#0a84ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="#121419"/>
+          <rect x="2.5" y="2.5" width="59" height="59" rx="12.5" fill="none" stroke="#343946" stroke-width="2.5"/>
+          <path d="M18 19H46L21 45H46" fill="none" stroke="url(#chipZ)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">IGNES</span>
+        <span class="brand-ver">v1.0.0 · app.ignes.panel · Android Panel</span>
+      </div>
+      <div class="sim-controls" role="toolbar" aria-label="Simulator controls">
+        <button class="sim-btn" id="btnSimBoot" title="Play Ignition Start greeting & animation">
+          <span class="dot"></span> Ignition Start
+        </button>
+        <button class="sim-btn" id="btnSimLights" title="Toggle Headlights / Night Mode">
+          Lights: <strong id="lightsState">ON</strong>
+        </button>
+        <button class="sim-btn" id="btnSimDrive" title="Simulate live driving telemetry & speed">
+          Drive: <strong id="driveState">DEMO</strong>
+        </button>
+        <button class="sim-btn" id="btnSimBye" title="Show Key-Off Goodbye summary">
+          Key Off
+        </button>
+        <button class="sim-btn sim-btn-icon" id="btnSimFullscreen" title="Toggle Fullscreen">
+          ⛶
+        </button>
+      </div>
+    </div>
+
+    <!-- Physical automotive head-unit bezel housing -->
+    <div class="unit-bezel" id="unitBezel">
+      <div class="unit-viewport" id="unitViewport" data-theme="classic" data-ui="standard">
+        <!-- Ambient backdrop tinted by theme -->
+        <div class="ambient-bg"></div>
+
+        <!-- Shift light bar (visible on Sport & Engine when RPM nears shift threshold) -->
+        <div class="shift-bar" id="shiftBar" aria-hidden="true"></div>
+
+        <!-- Screen Mount -->
+        <main class="screen-root" id="screenRoot"></main>
+
+        <!-- Toast notification -->
+        <div class="ignis-toast" id="ignisToast" aria-live="polite"></div>
+
+        <!-- Ignition Boot Greeting Overlay (HomeActivity.buildBoot + Lm2) -->
+        <div class="overlay overlay-boot hidden" id="bootOverlay">
+          <div class="boot-glow"></div>
+          <div class="boot-logo-wrap" id="bootLogoWrap"></div>
+          <div class="boot-copy" id="bootCopy">
+            <div class="boot-greeting" id="bootGreeting">GOOD AFTERNOON</div>
+            <div class="boot-owner" id="bootOwner">Ali</div>
+            <div class="boot-car" id="bootCar">Honda Civic Reborn</div>
+            <div class="boot-sub" id="bootSub">ALL SYSTEMS READY</div>
+          </div>
+          <div class="boot-car-stage hidden" id="bootCarStage">
+            <canvas id="bootCarCanvas" width="1200" height="710"></canvas>
+          </div>
+          <button class="overlay-skip" id="bootSkip">Skip</button>
+        </div>
+
+        <!-- Goodbye / Key-Off Overlay (HomeActivity.startBye) -->
+        <div class="overlay overlay-bye hidden" id="byeOverlay">
+          <div class="bye-inner">
+            <div class="bye-eyebrow" id="byeEyebrow">SEE YOU SOON</div>
+            <div class="bye-title" id="byeTitle">Goodbye, Ali</div>
+            <div class="bye-trip" id="byeTrip">TODAY'S DRIVE · 0 H 24 MIN · 14.8 KM</div>
+            <button class="pill-btn primary" id="byeWake">Start Engine</button>
+          </div>
+        </div>
+
+        <!-- Modal Dialog Host (Clear codes, Sport warning, Widget picker) -->
+        <div class="overlay overlay-modal hidden" id="modalOverlay">
+          <div class="modal-card" id="modalCard"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom quick screen switcher for easy previewing -->
+    <nav class="screen-strip" id="screenStrip" aria-label="Jump to Ignes screen"></nav>
+  </div>
+
+  <script src="data/ignis_meta.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
